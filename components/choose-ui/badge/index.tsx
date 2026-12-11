@@ -21,15 +21,15 @@ const badgeVariants = cva(
         default: "bg-primary text-primary-foreground",
         secondary: "bg-secondary text-secondary-foreground",
         outline: "border-border bg-transparent",
-        info: "border-info-accent-border bg-info-accent text-info-accent-foreground",
+        info: "bg-info-accent text-info-accent-foreground",
         progress:
-          "border-progress-accent-border bg-progress-accent text-progress-accent-foreground",
+          "bg-progress-accent text-progress-accent-foreground",
         success:
-          "border-success-accent-border bg-success-accent text-success-accent-foreground",
+          "bg-success-accent text-success-accent-foreground",
         warning:
-          "border-warning-accent-border bg-warning-accent text-warning-accent-foreground",
+          "bg-warning-accent text-warning-accent-foreground",
         destructive:
-          "border-destructive-accent-border bg-destructive-accent text-destructive-accent-foreground",
+          "bg-destructive-accent text-destructive-accent-foreground",
         "primary-light":
           "border-primary/10 bg-primary/10 text-primary dark:border-primary/25 dark:bg-primary/15 dark:text-primary",
         "primary-outline": "bg-background border-border text-primary",
