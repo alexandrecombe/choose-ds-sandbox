@@ -33,6 +33,7 @@ const badgeVariants = cva(
         "primary-light":
           "border-primary/10 bg-primary/10 text-primary dark:border-primary/25 dark:bg-primary/15 dark:text-primary",
         "primary-outline": "bg-background border-border text-primary",
+        "tertiary-light": "bg-tertiary-accent text-tertiary-accent-foreground",
       },
       size: {
         xs: "px-1 py-0.25 text-[0.6rem] leading-none h-4 min-w-4 gap-1",

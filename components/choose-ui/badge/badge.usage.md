@@ -34,6 +34,8 @@ un traitement en cours.
 - `outline` — étiquette discrète, bordure seule.
 - `primary-light` — aplat teinté discret, mise en avant légère.
 - `primary-outline` — fond de page, bordure neutre.
+- `tertiary-light` — aplat vert Choose discret (`--tertiary-accent`). Tags de sujets, compteurs
+  de navigation.
 
 Un statut correspond à un seul variant. Ne pas empiler badge + icône + couleur redondants.
 

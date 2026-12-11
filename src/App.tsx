@@ -155,7 +155,7 @@ export default function App() {
                             {item.label}
                             {COMPONENT_COUNTS[item.key] !== undefined && (
                               <Badge
-                                variant="default"
+                                variant="tertiary-light"
                                 size="xs"
                                 radius="full"
                                 className="ml-auto"

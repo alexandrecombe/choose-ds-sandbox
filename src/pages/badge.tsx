@@ -19,6 +19,7 @@ const etiquettes: { variant: Variant; label: string }[] = [
   { variant: "outline", label: "Archivé" },
   { variant: "primary-light", label: "Sélection" },
   { variant: "primary-outline", label: "Option" },
+  { variant: "tertiary-light", label: "Sujet" },
 ];
 
 const sizes: Size[] = ["xs", "sm", "default", "lg", "xl"];
@@ -52,7 +53,8 @@ export default function BadgePage() {
 <Badge variant="secondary">Type</Badge>
 <Badge variant="outline">Archivé</Badge>
 <Badge variant="primary-light">Sélection</Badge>
-<Badge variant="primary-outline">Option</Badge>`}
+<Badge variant="primary-outline">Option</Badge>
+<Badge variant="tertiary-light">Sujet</Badge>`}
       >
         {etiquettes.map((v) => (
           <DocSpecimen key={v.variant} label={v.variant}>

@@ -29,11 +29,6 @@ Le champ existe désormais (`choose-ui/input`, dont l'erreur se pilote par `aria
 le message lui-même reste à écrire à la main à chaque fois : pas de composant qui relie le
 texte au champ par `aria-describedby`. Un `Field` (label + champ + message) couvrirait les deux.
 
-**Badge tertiaire (tags de sujets)**
-`src/canvas/contact-card` : le Figma de la card contact (Supplier V3) pose les sujets sur fond
-`--tertiary-accent` et texte `--tertiary`. Aucun variant de `choose-ui/badge` ne porte ce
-couple ; le canvas utilise `secondary` (gris) en attendant.
-
 **Avatar 48 px**
 `src/canvas/contact-card` : la card contact du Figma utilise un avatar de 48 px. `choose-ui/avatar`
 s'arrête à `lg` (40 px) ; le canvas force la taille par classe locale.
