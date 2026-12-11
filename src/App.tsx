@@ -13,6 +13,7 @@ import {
   SidebarFooter,
   SidebarInset,
 } from "@/components/ui/sidebar";
+import { Badge } from "@/components/choose-ui/badge";
 import { NAV_SECTIONS, type Page } from "./nav";
 import { NavContext } from "./doc/nav-context";
 import { ChooseLogo } from "./choose-logo";
@@ -115,7 +116,12 @@ export default function App() {
             <SidebarContent>
               {NAV_SECTIONS.map((section) => (
                 <SidebarGroup key={section.title}>
-                  <SidebarGroupLabel>{section.title}</SidebarGroupLabel>
+                  <SidebarGroupLabel className="justify-between">
+                    {section.title}
+                    <Badge variant="outline" size="xs" radius="full">
+                      {section.items.length}
+                    </Badge>
+                  </SidebarGroupLabel>
                   <SidebarGroupContent>
                     <SidebarMenu>
                       {section.items.map((item) => (
