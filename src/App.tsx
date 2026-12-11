@@ -98,6 +98,33 @@ const PAGES: Record<Page, React.FC> = {
 };
 
 // ---------------------------------------------------------------------------
+// Compteur de composants par entrée de menu
+// ---------------------------------------------------------------------------
+
+/* Nombre de composants React exportés par chaque dossier de choose-ui/
+   (ex. Card, CardHeader, CardContent…). Calculé à partir des modules eux-mêmes :
+   seuls les exports en PascalCase qui sont des composants comptent, ce qui
+   écarte les helpers (badgeVariants) et les types. Les pages de fondations
+   n'ont pas de dossier et n'affichent pas de compteur. */
+const CHOOSE_UI_MODULES = import.meta.glob<Record<string, unknown>>(
+  "/components/choose-ui/*/index.{ts,tsx}",
+  { eager: true },
+);
+
+const isComponent = (name: string, value: unknown) =>
+  /^[A-Z]/.test(name) &&
+  (typeof value === "function" ||
+    (typeof value === "object" && value !== null && "$$typeof" in value));
+
+const COMPONENT_COUNTS: Partial<Record<Page, number>> = Object.fromEntries(
+  Object.entries(CHOOSE_UI_MODULES).map(([path, mod]) => [
+    path.split("/").at(-2),
+    Object.entries(mod).filter(([name, value]) => isComponent(name, value))
+      .length,
+  ]),
+);
+
+// ---------------------------------------------------------------------------
 // App
 // ---------------------------------------------------------------------------
 
@@ -116,12 +143,7 @@ export default function App() {
             <SidebarContent>
               {NAV_SECTIONS.map((section) => (
                 <SidebarGroup key={section.title}>
-                  <SidebarGroupLabel className="justify-between">
-                    {section.title}
-                    <Badge variant="outline" size="xs" radius="full">
-                      {section.items.length}
-                    </Badge>
-                  </SidebarGroupLabel>
+                  <SidebarGroupLabel>{section.title}</SidebarGroupLabel>
                   <SidebarGroupContent>
                     <SidebarMenu>
                       {section.items.map((item) => (
@@ -131,6 +153,16 @@ export default function App() {
                             onClick={() => setPage(item.key)}
                           >
                             {item.label}
+                            {COMPONENT_COUNTS[item.key] !== undefined && (
+                              <Badge
+                                variant="outline"
+                                size="xs"
+                                radius="full"
+                                className="ml-auto"
+                              >
+                                {COMPONENT_COUNTS[item.key]}
+                              </Badge>
+                            )}
                           </SidebarMenuButton>
                         </SidebarMenuItem>
                       ))}
