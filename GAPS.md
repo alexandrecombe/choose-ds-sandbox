@@ -36,3 +36,7 @@ s'arrête à `lg` (40 px) ; le canvas force la taille par classe locale.
 **Bouton outline**
 `src/canvas/contact-card` : le bouton copier du Figma est un bouton icône `outline` (fond de page,
 bordure). `choose-ui/button` n'a que `secondary` (fond gris + bordure), utilisé à la place.
+
+**Token de texte 10px (`text-2xs`)**
+`choose-ui/badge` : les tailles `xs` et `sm` du Figma utilisent `text/2xs/font-size` (10px). Le
+thème Tailwind n'expose pas ce token ; le badge passe par `text-[0.625rem]` en attendant.

@@ -43,6 +43,16 @@ Un statut correspond à un seul variant. Ne pas empiler badge + icône + couleur
 
 - `size` : `xs` | `sm` | `default` | `lg` | `xl`. `default` couvre la quasi-totalité des cas ;
   les autres servent les contextes denses (tables) ou les en-têtes.
+
+| Size | Hauteur | Padding X | Texte | Gap |
+| --- | --- | --- | --- | --- |
+| `xs` | 16px | 4px | 10px | 2px |
+| `sm` | 18px | 6px | 10px | 3px |
+| `default` | 20px | 8px | 12px | 4px |
+| `lg` | 22px | 8px | 12px | 4px |
+| `xl` | 28px | 10px | 14px | 6px |
+
+Valeurs alignées sur le composant Badge du Figma CDS.
 - `radius` : `default` (rayon Choose) | `full`. `full` est réservé aux compteurs.
 
 ## Icônes

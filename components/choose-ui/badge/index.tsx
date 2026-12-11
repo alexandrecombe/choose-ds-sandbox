@@ -36,11 +36,14 @@ const badgeVariants = cva(
         "tertiary-light": "bg-tertiary-accent text-tertiary-accent-foreground",
       },
       size: {
-        xs: "px-1 py-0.25 text-[0.6rem] leading-none h-4 min-w-4 gap-1",
-        sm: "px-1 py-0.25 text-[0.625rem] leading-none h-4.5 min-w-4.5 gap-1",
-        default: "px-1.25 py-0.5 text-xs h-5 min-w-5 gap-1",
-        lg: "px-1.5 py-0.5 text-xs h-5.5 min-w-5.5 gap-1",
-        xl: "px-2 py-0.75 text-sm h-6 min-w-6 gap-1.5",
+        /* Aligné sur le Figma CDS (Badge, propriété Size) : hauteur, padding
+           horizontal, taille de texte et gap. Le texte 10px n'a pas de token
+           (text-2xs absent du thème) : voir GAPS.md. */
+        xs: "px-1 text-[0.625rem] leading-none h-4 min-w-4 gap-0.5",
+        sm: "px-1.5 text-[0.625rem] leading-none h-4.5 min-w-4.5 gap-0.75",
+        default: "px-2 text-xs leading-none h-5 min-w-5 gap-1",
+        lg: "px-2 text-xs leading-none h-5.5 min-w-5.5 gap-1",
+        xl: "px-2.5 text-sm leading-none h-7 min-w-7 gap-1.5",
       },
       /** `default`: rayon Choose (--radius-sm). `full`: pilule. */
       radius: {
